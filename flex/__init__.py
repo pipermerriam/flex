@@ -3,9 +3,9 @@ Flex
 """
 
 # Standard libraries
-import pkg_resources
+from importlib.metadata import version
 
-__version__ = pkg_resources.get_distribution("flex").version
+__version__ = version("flex")
 VERSION = __version__
 
 from flex.core import load  # NOQA
