@@ -387,3 +387,13 @@ def test_matching_target_path_with_simple_comparison_proceeding():
     )
     assert path == '/api/v1/search/'
 
+
+def test_literal_parentheses_around_path_parameter():
+    parameters = [{'name': 'id', 'in': 'path', 'type': INTEGER, 'required': True}]
+    regex = path_to_regex('/products({id})', parameters)
+
+    match = regex.match('/products(42)')
+    assert match
+    assert match.groupdict() == {'id': '42'}
+    assert not regex.match('/products42')
+    assert not regex.match('/products(text)')
